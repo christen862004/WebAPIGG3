@@ -26,7 +26,7 @@ namespace WebAPIGG3.Controllers
          * Binding primtive ==>Route Value, Query string
          *         object   ==>Req Body
          */
-        [HttpGet("{id:int}")]//api/Department/1 get
+        [HttpGet("{id:int}")]//api/Department/1 get  
         public IActionResult GetById(int id)
         {
             Department dept= context.Departments.FirstOrDefault(d => d.Id == id);
