@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using WebAPIGG3.Models;
 
@@ -17,6 +18,7 @@ namespace WebAPIGG3.Controllers
         }
 
         [HttpGet]//api/DEpartment Get
+        [Authorize]
         public IActionResult ShowAll()
         {
             List<Department> DeptList = context.Departments.ToList();
@@ -30,9 +32,18 @@ namespace WebAPIGG3.Controllers
         public IActionResult GetById(int id)
         {
             Department dept= context.Departments.FirstOrDefault(d => d.Id == id);
+            GeneralResponse response = new GeneralResponse();
             if (dept != null)
-                return Ok(dept);
-            return BadRequest("Id Invalid");
+            {
+                response.IsSuccess = true;
+                response.Data = dept;
+            }
+            else
+            {
+                response.IsSuccess = false;
+                response.Data = "Departnment Not Found";
+            }
+            return Ok(response);
         }
 
         [HttpGet("{name:alpha}")]//api/Department/front
@@ -48,7 +59,7 @@ namespace WebAPIGG3.Controllers
         [HttpPost]
         public IActionResult Add(Department deptFromRequest)
         {
-            if (ModelState.IsValid)
+           if (ModelState.IsValid)
             {
                 context.Departments.Add(deptFromRequest);
                 context.SaveChanges();

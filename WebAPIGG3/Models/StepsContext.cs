@@ -1,8 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace WebAPIGG3.Models
 {
-    public class StepsContext:DbContext
+    public class StepsContext:IdentityDbContext<ApplicationUser>
     {
         public DbSet<Department>   Departments { get; set; }
         public DbSet<Employee> Employees { get; set; }

@@ -24,6 +24,7 @@ namespace WebAPIGG3.Controllers
                 .Include(e => e.Department)
                 .Select(e => new EmpWithDdeptNAmeDTO() { EmpID = e.Id, EmpName = e.Name, DeptName = e.Department.Name })
                 .FirstOrDefault(e => e.EmpID == id);
+            
             return Ok(empDto);
             //Employee emp = context.Employees.Include(e => e.Department)
             //    .FirstOrDefault(e => e.Id == id);
